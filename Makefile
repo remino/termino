@@ -3,8 +3,6 @@ FONTS := termino termino-raster termino-tabular termino-mono
 PREFIX ?= /usr/local
 DATADIR ?= $(PREFIX)/share
 FONTDIR ?= $(DATADIR)/figlet
-BINDIR ?= $(PREFIX)/bin
-MANDIR ?= $(DATADIR)/man
 DESTDIR ?=
 VERSION ?= $(shell cat VERSION)
 SHA256 ?=
@@ -28,15 +26,9 @@ watch:
 install: build
 	mkdir -p "$(DESTDIR)$(FONTDIR)"
 	for font in $(FONTS); do install -m 0644 "$$font.flf" "$(DESTDIR)$(FONTDIR)/$$font.flf"; done
-	mkdir -p "$(DESTDIR)$(BINDIR)"
-	install -m 0755 bin/termino-clock "$(DESTDIR)$(BINDIR)/termino-clock"
-	mkdir -p "$(DESTDIR)$(MANDIR)/man1"
-	install -m 0644 man/termino-clock.1 "$(DESTDIR)$(MANDIR)/man1/termino-clock.1"
 
 uninstall:
 	for font in $(FONTS); do rm -f "$(DESTDIR)$(FONTDIR)/$$font.flf"; done
-	rm -f "$(DESTDIR)$(BINDIR)/termino-clock"
-	rm -f "$(DESTDIR)$(MANDIR)/man1/termino-clock.1"
 
 # Run after the GitHub tag exists. Set SHA256 to skip downloading the archive.
 formula:

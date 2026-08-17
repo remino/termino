@@ -55,18 +55,6 @@ Use `termino-mono` when every character needs an equal-width, centered cell:
 figlet -d "$HOME/.local/share/figlet" -f termino-mono "TERMINO"
 ```
 
-`termino-clock` displays the 24-hour time, weekday, date/month, and year in a
-single unpadded frame by default. Use `--live` for a centered, refreshing
-terminal clock:
-
-```sh
-termino-clock
-termino-clock --live --mono --no-seconds
-```
-
-See `man termino-clock` for clock options, configuration, controls, and exit
-statuses.
-
 `FONTDIR` overrides the destination when a different FIGlet font directory is
 needed.
 
@@ -133,8 +121,6 @@ directory to FIGlet explicitly, for example:
 ```sh
 figlet -d "$(brew --prefix termino)/share/figlet" -f termino "TERMINO"
 ```
-
-Install the optional clock with `brew install termino --with-clock`.
 
 ## Licence
 

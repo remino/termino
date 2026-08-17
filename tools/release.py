@@ -85,7 +85,7 @@ def require_github_publishable() -> None:
 
 def verify() -> None:
     run("make", "build")
-    run(sys.executable, "-m", "py_compile", "tools/build_figlet_font.py", "tools/generate_formula.py", "tools/release_sha256.py", "tools/release.py", "bin/termino-clock")
+    run(sys.executable, "-m", "py_compile", "tools/build_figlet_font.py", "tools/generate_formula.py", "tools/release_sha256.py", "tools/release.py")
     run("git", "diff", "--check")
 
 

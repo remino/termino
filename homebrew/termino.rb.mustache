@@ -10,8 +10,6 @@ class {{formula_class}} < Formula
   license "ISC"
 
   depends_on "figlet"
-  option "with-clock", "Install termino-clock (requires Python)"
-  depends_on "python@3.14" if build.with? "clock"
 
   livecheck do
     url :stable
@@ -20,11 +18,6 @@ class {{formula_class}} < Formula
 
   def install
     (share/"figlet").install "termino.flf", "termino-raster.flf", "termino-tabular.flf", "termino-mono.flf"
-    if build.with? "clock"
-      libexec.install "bin/termino-clock"
-      (bin/"termino-clock").write_env_script libexec/"termino-clock", PATH: "#{Formula['python@3.14'].opt_bin}:#{Formula['figlet'].opt_bin}:$PATH"
-      man1.install "man/termino-clock.1"
-    end
   end
 
   def caveats
@@ -48,6 +41,5 @@ class {{formula_class}} < Formula
     system Formula["figlet"].opt_bin/"figlet", "-d", share/"figlet", "-f", "termino-raster", "TERMINO"
     system Formula["figlet"].opt_bin/"figlet", "-d", share/"figlet", "-f", "termino-tabular", "2026"
     system Formula["figlet"].opt_bin/"figlet", "-d", share/"figlet", "-f", "termino-mono", "TERMINO"
-    system bin/"termino-clock", "--time-only" if build.with? "clock"
   end
 end
