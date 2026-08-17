@@ -122,6 +122,7 @@ make formula TAP_FORMULA=/path/to/Formula/termino.rb
 ```
 
 Homebrew installs all font variants under the Termino keg.
+Install the optional clock with `brew install termino --with-python@3.14`.
 
 ## Licence
 
