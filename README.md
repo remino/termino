@@ -106,7 +106,6 @@ approach used by the other RÉMINO tools. After tagging and publishing a release
 generate the tap formula; its SHA-256 is calculated from the GitHub tag tarball:
 
 ```sh
-python3 -m pip install -r tools/requirements.txt
 make formula
 ```
 

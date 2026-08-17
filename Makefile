@@ -40,6 +40,7 @@ uninstall:
 
 # Run after the GitHub tag exists. Set SHA256 to skip downloading the archive.
 formula:
+	@python3 -c 'import pystache' >/dev/null 2>&1 || python3 -m pip install -r tools/requirements.txt
 	@python3 tools/generate_formula.py homebrew/termino.rb.mustache "$(TAP_FORMULA)" "$(VERSION)" "$(SHA256)" "$(RELEASE_TARBALL_URL)" "$(REVISION)"
 
 release:
