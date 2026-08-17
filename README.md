@@ -106,12 +106,14 @@ approach used by the other RÉMINO tools. After tagging and publishing a release
 generate the tap formula; its SHA-256 is calculated from the GitHub tag tarball:
 
 ```sh
+python3 -m pip install -r tools/requirements.txt
 make formula
 ```
 
 The version comes from the `VERSION` file. Pass `VERSION=<version>` only when
 you need to override it; `SHA256=<digest>` reuses a previously calculated
-checksum, and `RELEASE_TARBALL_URL` can point to a mirror.
+checksum, `RELEASE_TARBALL_URL` can point to a mirror, and `REVISION=<number>`
+adds Homebrew's optional formula revision for a packaging-only update.
 
 This prints the formula to standard output. Set `TAP_FORMULA` to write it to a
 file instead:

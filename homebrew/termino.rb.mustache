@@ -4,6 +4,9 @@ class {{formula_class}} < Formula
   homepage "https://github.com/remino/termino"
   url "https://github.com/remino/termino/archive/refs/tags/v{{version}}.tar.gz"
   sha256 "{{sha256}}"
+{{#revision}}
+  revision {{revision}}
+{{/revision}}
   license "ISC"
 
   depends_on "figlet"
@@ -17,20 +20,20 @@ class {{formula_class}} < Formula
   def install
     (share/"figlet").install "termino.flf", "termino-tabular.flf", "termino-mono.flf"
     libexec.install "bin/termino-clock"
-    bin.env_script_all_files libexec, PATH: Formula["python@3.14"].opt_bin
+    (bin/"termino-clock").write_env_script libexec/"termino-clock", PATH: Formula["python@3.14"].opt_bin
     man1.install "man/termino-clock.1"
   end
 
   def caveats
     <<~EOS
       To use Termino:
-        figlet -d #{opt_share}/figlet -f termino "TERMINO"
+        figlet -f termino "TERMINO"
 
       For equal-width, centered numerals:
-        figlet -d #{opt_share}/figlet -f termino-tabular "2026"
+        figlet -f termino-tabular "2026"
 
       For equal-width, centered characters:
-        figlet -d #{opt_share}/figlet -f termino-mono "TERMINO"
+        figlet -f termino-mono "TERMINO"
     EOS
   end
 
@@ -38,6 +41,6 @@ class {{formula_class}} < Formula
     system Formula["figlet"].opt_bin/"figlet", "-d", share/"figlet", "-f", "termino", "TERMINO"
     system Formula["figlet"].opt_bin/"figlet", "-d", share/"figlet", "-f", "termino-tabular", "2026"
     system Formula["figlet"].opt_bin/"figlet", "-d", share/"figlet", "-f", "termino-mono", "TERMINO"
-    system bin/"termino-clock"
+    system bin/"termino-clock", "--time-only"
   end
 end
