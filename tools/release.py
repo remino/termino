@@ -94,6 +94,7 @@ def create_local_release(version: str, release_type: str) -> str:
     require_new_tag(tag)
     verify()
     if release_type != "initial":
+        VERSION_FILE.write_text(version + "\n", encoding="utf-8")
         run("git", "add", "VERSION", *GENERATED_FONTS)
         run("git", "commit", "-m", f"Release {tag}")
     run("git", "tag", "-a", tag, "-m", f"Termino {tag}")
