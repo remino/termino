@@ -121,8 +121,14 @@ file instead:
 make formula TAP_FORMULA=/path/to/Formula/termino.rb
 ```
 
-Homebrew installs all font variants under the Termino keg.
-Install the optional clock with `brew install termino --with-python@3.14`.
+Homebrew installs all font variants under the Termino keg. Pass its font
+directory to FIGlet explicitly, for example:
+
+```sh
+figlet -d "$(brew --prefix termino)/share/figlet" -f termino "TERMINO"
+```
+
+Install the optional clock with `brew install termino --with-clock`.
 
 ## Licence
 
