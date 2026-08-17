@@ -23,8 +23,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--formula",
         type=Path,
-        default=ROOT.parent / "homebrew-remino" / "Formula" / "termino.rb",
-        help="Homebrew formula output path after a GitHub release",
+        help="Homebrew formula output path after a GitHub release (defaults to stdout)",
     )
     return parser.parse_args()
 
@@ -101,11 +100,14 @@ def create_local_release(version: str, release_type: str) -> str:
     return tag
 
 
-def publish_github(tag: str, version: str, formula: Path) -> None:
+def publish_github(tag: str, version: str, formula: Path | None) -> None:
     run("git", "push", "origin", "HEAD")
     run("git", "push", "origin", tag)
     run("gh", "release", "create", tag, "--generate-notes")
-    run("make", "formula", f"VERSION={version}", f"TAP_FORMULA={formula}")
+    command = ["make", "formula", f"VERSION={version}"]
+    if formula is not None:
+        command.append(f"TAP_FORMULA={formula}")
+    run(*command)
 
 
 def main() -> None:

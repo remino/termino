@@ -113,8 +113,14 @@ The version comes from the `VERSION` file. Pass `VERSION=<version>` only when
 you need to override it; `SHA256=<digest>` reuses a previously calculated
 checksum, and `RELEASE_TARBALL_URL` can point to a mirror.
 
-This writes `../homebrew-remino/Formula/termino.rb`. Homebrew installs all font
-variants under the Termino keg.
+This prints the formula to standard output. Set `TAP_FORMULA` to write it to a
+file instead:
+
+```sh
+make formula TAP_FORMULA=/path/to/Formula/termino.rb
+```
+
+Homebrew installs all font variants under the Termino keg.
 
 ## Licence
 

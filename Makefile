@@ -8,7 +8,7 @@ MANDIR ?= $(DATADIR)/man
 DESTDIR ?=
 VERSION ?= $(shell cat VERSION)
 SHA256 ?=
-TAP_FORMULA ?= ../homebrew-remino/Formula/termino.rb
+TAP_FORMULA ?=
 RELEASE_TARBALL_URL ?= https://github.com/remino/termino/archive/refs/tags/v$(VERSION).tar.gz
 RELEASE_TYPE ?= patch
 PUBLISH_GITHUB ?=
@@ -39,7 +39,7 @@ uninstall:
 
 # Run after the GitHub tag exists. Set SHA256 to skip downloading the archive.
 formula:
-	python3 tools/generate_formula.py homebrew/termino.rb.mustache "$(TAP_FORMULA)" "$(VERSION)" "$(SHA256)" "$(RELEASE_TARBALL_URL)"
+	@python3 tools/generate_formula.py homebrew/termino.rb.mustache "$(TAP_FORMULA)" "$(VERSION)" "$(SHA256)" "$(RELEASE_TARBALL_URL)"
 
 release:
-	python3 tools/release.py "$(RELEASE_TYPE)" $(if $(PUBLISH_GITHUB),--github) --formula "$(TAP_FORMULA)"
+	python3 tools/release.py "$(RELEASE_TYPE)" $(if $(PUBLISH_GITHUB),--github) $(if $(TAP_FORMULA),--formula "$(TAP_FORMULA)")
