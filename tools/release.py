@@ -12,7 +12,7 @@ import sys
 
 ROOT = Path(__file__).parents[1]
 VERSION_FILE = ROOT / "VERSION"
-GENERATED_FONTS = ("termino.flf", "termino-tabular.flf", "termino-mono.flf")
+GENERATED_FONTS = ("termino.flf", "termino-raster.flf", "termino-tabular.flf", "termino-mono.flf")
 RELEASE_TYPES = ("initial", "major", "minor", "patch")
 
 

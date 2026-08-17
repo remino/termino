@@ -1,5 +1,5 @@
 FONT := termino
-FONTS := termino termino-tabular termino-mono
+FONTS := termino termino-raster termino-tabular termino-mono
 PREFIX ?= /usr/local
 DATADIR ?= $(PREFIX)/share
 FONTDIR ?= $(DATADIR)/figlet

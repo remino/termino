@@ -25,7 +25,7 @@ made to render a
 
 ## Installation & Usage
 
-Install both fonts locally:
+Install all font variants locally:
 
 ```sh
 make install PREFIX="$HOME/.local"
@@ -35,6 +35,12 @@ Use the standard font for text:
 
 ```sh
 figlet -d "$HOME/.local/share/figlet" -f termino "TERMINO"
+```
+
+Use `termino-raster` for the original eight-row `#` raster from `glyphs.txt`:
+
+```sh
+figlet -d "$HOME/.local/share/figlet" -f termino-raster "TERMINO"
 ```
 
 Use `termino-tabular` when numbers need equal-width, centered cells:

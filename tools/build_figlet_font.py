@@ -7,6 +7,7 @@ ROOT = Path(__file__).parents[1]
 MASTER = ROOT / "src" / "glyphs.txt"
 DESTINATIONS = {
     "termino": ROOT / "termino.flf",
+    "termino-raster": ROOT / "termino-raster.flf",
     "termino-tabular": ROOT / "termino-tabular.flf",
     "termino-mono": ROOT / "termino-mono.flf",
 }
@@ -73,17 +74,22 @@ def encode_glyph(rows: tuple[str, ...]) -> tuple[str, ...]:
 
 
 def render_font(glyphs: dict[str, tuple[str, ...]], *, variant: str) -> str:
-    """Render the standard, tabular-numeral, or monospaced font variant."""
-    encoded_glyphs = {character: encode_glyph(rows) for character, rows in glyphs.items()}
+    """Render the standard, raster, tabular-numeral, or monospaced font variant."""
+    encoded_glyphs = (
+        glyphs if variant == "termino-raster" else
+        {character: encode_glyph(rows) for character, rows in glyphs.items()}
+    )
+    font_height = RASTER_HEIGHT if variant == "termino-raster" else FONT_HEIGHT
     digit_width = max(max(map(len, encoded_glyphs[digit])) for digit in TABULAR_DIGITS)
     mono_width = max(max(map(len, glyph)) for glyph in encoded_glyphs.values())
     variant_note = {
         "termino": ".",
+        "termino-raster": " (source raster).",
         "termino-tabular": " (tabular numerals).",
         "termino-mono": " (monospaced).",
     }[variant]
     lines = [
-        f"flf2a$ {FONT_HEIGHT} 2 20 -1 2",
+        f"flf2a$ {font_height} 2 20 -1 2",
         "Termino — a FIGlet font inspired by the RÉMINO wordmark.",
         "Generated from glyphs.txt by tools/build_figlet_font.py" + variant_note,
     ]

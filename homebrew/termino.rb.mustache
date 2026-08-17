@@ -19,7 +19,7 @@ class {{formula_class}} < Formula
   end
 
   def install
-    (share/"figlet").install "termino.flf", "termino-tabular.flf", "termino-mono.flf"
+    (share/"figlet").install "termino.flf", "termino-raster.flf", "termino-tabular.flf", "termino-mono.flf"
     if build.with? "clock"
       libexec.install "bin/termino-clock"
       (bin/"termino-clock").write_env_script libexec/"termino-clock", PATH: "#{Formula['python@3.14'].opt_bin}:#{Formula['figlet'].opt_bin}:$PATH"
@@ -32,6 +32,9 @@ class {{formula_class}} < Formula
       To use Termino:
         figlet -d #{opt_share}/figlet -f termino "TERMINO"
 
+      For the original # raster:
+        figlet -d #{opt_share}/figlet -f termino-raster "TERMINO"
+
       For equal-width, centered numerals:
         figlet -d #{opt_share}/figlet -f termino-tabular "2026"
 
@@ -42,6 +45,7 @@ class {{formula_class}} < Formula
 
   test do
     system Formula["figlet"].opt_bin/"figlet", "-d", share/"figlet", "-f", "termino", "TERMINO"
+    system Formula["figlet"].opt_bin/"figlet", "-d", share/"figlet", "-f", "termino-raster", "TERMINO"
     system Formula["figlet"].opt_bin/"figlet", "-d", share/"figlet", "-f", "termino-tabular", "2026"
     system Formula["figlet"].opt_bin/"figlet", "-d", share/"figlet", "-f", "termino-mono", "TERMINO"
     system bin/"termino-clock", "--time-only" if build.with? "clock"
